@@ -1,0 +1,741 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carlos Castaneda | Realtor NJ &amp; Philadelphia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg-alt: #121212;
+    --bg-card: #161513;
+    --gold: #d4af37;
+    --gold-light: #f0d886;
+    --gold-dim: rgba(212, 175, 55, 0.25);
+    --text: #f5f3ee;
+    --text-muted: #a8a49b;
+    --border: rgba(212, 175, 55, 0.18);
+    --radius: 18px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, .serif {
+    font-family: 'Playfair Display', serif;
+  }
+
+  ::selection { background: var(--gold); color: #0a0a0a; }
+
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--gold), #8a6d1a);
+    border-radius: 10px;
+  }
+
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- NAV ---------- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 0;
+    transition: background .35s ease, backdrop-filter .35s ease, padding .35s ease;
+  }
+  nav.scrolled {
+    background: rgba(10, 10, 10, 0.75);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  nav .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    letter-spacing: .5px;
+  }
+  .brand span { color: var(--gold); }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    font-size: .92rem;
+    font-weight: 500;
+  }
+  .nav-links a {
+    color: var(--text-muted);
+    transition: color .25s ease;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--gold), #a9832a);
+    color: #0a0a0a !important;
+    padding: 9px 20px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: .88rem;
+  }
+  @media (max-width: 760px) {
+    .nav-links { display: none; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 140px 24px 80px;
+    position: relative;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(212,175,55,0.09), transparent 55%),
+      radial-gradient(ellipse at 80% 100%, rgba(212,175,55,0.07), transparent 55%),
+      var(--bg);
+  }
+
+  .ig-card {
+    width: 100%;
+    max-width: 480px;
+    background: linear-gradient(180deg, var(--bg-card), #100f0d);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px 30px 28px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(212,175,55,0.05);
+    position: relative;
+    z-index: 2;
+  }
+  .ig-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 24px; right: 24px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: .6;
+  }
+
+  .ig-top { display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+  .avatar-ring {
+    width: 108px; height: 108px;
+    border-radius: 50%;
+    padding: 4px;
+    background: conic-gradient(from var(--angle, 0deg), var(--gold), #7a5c14, var(--gold-light), var(--gold));
+    animation: spin 5s linear infinite;
+    margin-bottom: 16px;
+  }
+  @keyframes spin { to { --angle: 360deg; } }
+  @property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+  }
+  .avatar-ring img {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--bg-card);
+    display: block;
+  }
+
+  .ig-name {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 1.4rem;
+    font-weight: 700;
+  }
+  .verified {
+    width: 19px; height: 19px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3897f0, #1c6fd0);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 2px rgba(10,10,10,0.8), 0 2px 6px rgba(0,0,0,0.4);
+    flex-shrink: 0;
+  }
+  .verified svg { width: 11px; height: 11px; }
+
+  .ig-handle {
+    color: var(--gold-light);
+    font-size: .95rem;
+    margin-top: 4px;
+  }
+  .ig-handle:hover { text-decoration: underline; }
+
+  .ig-meta {
+    font-size: .82rem;
+    color: var(--text-muted);
+    margin-top: 8px;
+    letter-spacing: .3px;
+  }
+
+  .ig-bio {
+    margin-top: 14px;
+    font-size: .92rem;
+    color: var(--text);
+    max-width: 360px;
+  }
+
+  .ig-stats {
+    display: flex;
+    gap: 34px;
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    width: 100%;
+    justify-content: center;
+  }
+  .ig-stat { text-align: center; }
+  .ig-stat b { display: block; font-size: 1.15rem; font-family: 'Playfair Display', serif; color: var(--gold-light); }
+  .ig-stat span { font-size: .76rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .5px; }
+
+  .ig-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+    width: 100%;
+  }
+  .ig-btn {
+    flex: 1;
+    text-align: center;
+    padding: 11px 8px;
+    border-radius: 10px;
+    font-size: .84rem;
+    font-weight: 600;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .ig-btn.primary {
+    background: linear-gradient(135deg, var(--gold), #a9832a);
+    color: #0a0a0a;
+  }
+  .ig-btn.secondary {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .ig-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(212,175,55,0.18); }
+
+  .ig-mini-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    margin-top: 22px;
+  }
+  .ig-mini-grid img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 6px;
+    filter: saturate(1.05);
+  }
+
+  .hero-headline {
+    text-align: center;
+    max-width: 720px;
+    margin-top: 56px;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-headline h1 {
+    font-size: clamp(2rem, 5vw, 3.1rem);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .hero-headline h1 .accent { color: var(--gold); font-style: italic; }
+  .hero-headline p {
+    margin-top: 18px;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+  }
+  .community-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 26px;
+    padding: 10px 22px;
+    border: 1px solid var(--gold-dim);
+    border-radius: 999px;
+    font-size: .88rem;
+    color: var(--gold-light);
+    background: rgba(212,175,55,0.05);
+  }
+
+  /* ---------- SECTION GENERIC ---------- */
+  section { padding: 110px 0; position: relative; }
+  .eyebrow {
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: .78rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    display: block;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+    font-weight: 700;
+    margin-bottom: 18px;
+    max-width: 640px;
+  }
+  .section-lead {
+    color: var(--text-muted);
+    max-width: 620px;
+    font-size: 1.02rem;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  .stagger > * {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .stagger.in > * { opacity: 1; transform: translateY(0); }
+
+  /* ---------- ABOUT ---------- */
+  #about .about-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 60px;
+    align-items: center;
+    margin-top: 50px;
+  }
+  .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .badge {
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: .85rem;
+    color: var(--gold-light);
+    background: var(--bg-card);
+  }
+  .about-photos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .about-photos img {
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    border-radius: 14px;
+    transition: transform .5s ease;
+  }
+  .about-photos img:hover { transform: scale(1.03); }
+  .about-photos div:nth-child(1) { margin-top: 30px; }
+
+  @media (max-width: 860px) {
+    #about .about-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- SERVICES ---------- */
+  #services { background: var(--bg-alt); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 26px;
+    margin-top: 50px;
+  }
+  .service-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px 30px;
+    transition: transform .35s ease, border-color .35s ease;
+  }
+  .service-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold-dim);
+  }
+  .service-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--gold), #a9832a);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+  }
+  .service-card h3 { font-size: 1.25rem; margin-bottom: 10px; }
+  .service-card p { color: var(--text-muted); font-size: .95rem; }
+  .service-tag {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: .8rem;
+    color: var(--gold-light);
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    width: 100%;
+  }
+  @media (max-width: 760px) { .services-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- GALLERY ---------- */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 50px;
+  }
+  .gallery-grid figure {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    aspect-ratio: 1;
+  }
+  .gallery-grid img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform .6s cubic-bezier(.16,1,.3,1);
+  }
+  .gallery-grid figure:hover img { transform: scale(1.12); }
+  .gallery-grid figure::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.55));
+    opacity: 0;
+    transition: opacity .35s ease;
+  }
+  .gallery-grid figure:hover::after { opacity: 1; }
+  @media (max-width: 860px) { .gallery-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 560px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  /* ---------- STATS ---------- */
+  #stats {
+    background: linear-gradient(180deg, var(--bg-alt), var(--bg));
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    text-align: center;
+  }
+  .stat-item .num {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3rem);
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+  .stat-item .label {
+    margin-top: 8px;
+    color: var(--text-muted);
+    font-size: .9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  @media (max-width: 700px) { .stats-bar { grid-template-columns: 1fr; gap: 40px; } }
+
+  /* ---------- PARALLAX BAND ---------- */
+  .parallax-band {
+    padding: 100px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .parallax-band .glow {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(212,175,55,0.14), transparent 70%);
+    transform: translate(-50%, -50%);
+    will-change: transform;
+  }
+  .parallax-band h2 {
+    position: relative;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .parallax-band .accent { color: var(--gold); font-style: italic; }
+
+  /* ---------- CONTACT ---------- */
+  #contact { text-align: center; }
+  .contact-actions {
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+    margin-top: 40px;
+    flex-wrap: wrap;
+  }
+  .contact-btn {
+    padding: 16px 34px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: .98rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .contact-btn.primary {
+    background: linear-gradient(135deg, var(--gold), #a9832a);
+    color: #0a0a0a;
+  }
+  .contact-btn.secondary {
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .contact-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(212,175,55,0.2); }
+
+  footer {
+    padding: 50px 24px 34px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--text-muted);
+    font-size: .85rem;
+  }
+  footer .foot-links {
+    display: flex;
+    gap: 22px;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+  footer .foot-links a { color: var(--gold-light); font-weight: 500; }
+  footer .foot-links a:hover { text-decoration: underline; }
+</style>
+
+<nav id="nav">
+  <div class="container">
+    <div class="brand">Carlos <span>Castaneda</span></div>
+    <div class="nav-links">
+      <a href="#about">Sobre mí</a>
+      <a href="#services">Servicios</a>
+      <a href="#gallery">Galería</a>
+      <a href="#contact">Contacto</a>
+    </div>
+    <a class="nav-cta" href="https://wa.me/18562781467" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="ig-card reveal">
+    <div class="ig-top">
+      <div class="avatar-ring">
+        <img src="assets/instagram/profile.jpg" alt="Carlos Castaneda">
+      </div>
+      <div class="ig-name">
+        Carlos Castaneda
+        <span class="verified">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M9 12.5l2 2 4-4.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </div>
+      <a class="ig-handle" href="https://www.instagram.com/carlos.castaneda.realtor/" target="_blank" rel="noopener">@carlos.castaneda.realtor</a>
+      <div class="ig-meta">Asesor Inmobiliario · New Jersey &amp; Philadelphia, USA</div>
+      <p class="ig-bio">Realtor en New Jersey y Philadelphia. Compra, venta y todo lo relacionado con real estate.</p>
+
+      <div class="ig-stats">
+        <div class="ig-stat"><b>12</b><span>Publicaciones</span></div>
+        <div class="ig-stat"><b>107</b><span>Seguidores</span></div>
+        <div class="ig-stat"><b>64</b><span>Siguiendo</span></div>
+      </div>
+
+      <div class="ig-actions">
+        <a class="ig-btn primary" href="https://wa.me/18562781467" target="_blank" rel="noopener">Contactar</a>
+        <a class="ig-btn secondary" href="#services">Servicios</a>
+        <a class="ig-btn secondary" href="https://www.instagram.com/carlos.castaneda.realtor/" target="_blank" rel="noopener">Seguir</a>
+      </div>
+
+      <div class="ig-mini-grid">
+        <img src="assets/instagram/post-1.jpg" alt="">
+        <img src="assets/instagram/post-2.jpg" alt="">
+        <img src="assets/instagram/post-3.jpg" alt="">
+        <img src="assets/instagram/post-4.jpg" alt="">
+        <img src="assets/instagram/post-5.jpg" alt="">
+        <img src="assets/instagram/post-6.jpg" alt="">
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-headline reveal">
+    <h1>Asesoría inmobiliaria de <span class="accent">confianza</span>, NJ &amp; Philly</h1>
+    <p>Te acompaño en cada paso de la compra o venta de tu inmueble, con atención cercana y sin compromiso.</p>
+    <div class="community-badge">★ 107 seguidores en Instagram</div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal">
+        <span class="eyebrow">Sobre mí</span>
+        <h2 class="section-title">Realtor en New Jersey y Philadelphia, USA</h2>
+        <p class="section-lead">Me dedico a la compra y venta de inmuebles, y a todo lo relacionado con real estate en la zona de New Jersey y Philadelphia. Mi trabajo es acompañarte en el proceso completo, desde la búsqueda hasta el cierre, con una atención directa y personalizada.</p>
+        <div class="badges">
+          <span class="badge">Compra de inmuebles</span>
+          <span class="badge">Venta de inmuebles</span>
+          <span class="badge">Asesoría sin compromiso</span>
+          <span class="badge">Búsqueda personalizada</span>
+        </div>
+      </div>
+      <div class="about-photos stagger">
+        <div><img src="assets/instagram/post-7.jpg" alt=""></div>
+        <div><img src="assets/instagram/post-8.jpg" alt=""></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <span class="eyebrow reveal">Servicios</span>
+    <h2 class="section-title reveal">En qué te puedo ayudar</h2>
+    <div class="services-grid stagger">
+      <div class="service-card">
+        <div class="service-icon">🏠</div>
+        <h3>Asesoría Inmobiliaria</h3>
+        <p>Consulta sin compromiso sobre compra, venta o cualquier duda relacionada con real estate en New Jersey y Philadelphia.</p>
+        <span class="service-tag">Consulta sin compromiso</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔎</div>
+        <h3>Búsqueda de Inmuebles</h3>
+        <p>Apoyo en la búsqueda de inmuebles según tus preferencias: ubicación, presupuesto y características que necesitas.</p>
+        <span class="service-tag">A tu medida</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="container">
+    <span class="eyebrow reveal">Instagram</span>
+    <h2 class="section-title reveal">Contenido reciente</h2>
+    <div class="gallery-grid stagger">
+      <figure><img src="assets/instagram/post-1.jpg" alt=""></figure>
+      <figure><img src="assets/instagram/post-2.jpg" alt=""></figure>
+      <figure><img src="assets/instagram/post-3.jpg" alt=""></figure>
+      <figure><img src="assets/instagram/post-4.jpg" alt=""></figure>
+      <figure><img src="assets/instagram/post-5.jpg" alt=""></figure>
+      <figure><img src="assets/instagram/post-6.jpg" alt=""></figure>
+      <figure><img src="assets/instagram/post-7.jpg" alt=""></figure>
+      <figure><img src="assets/instagram/post-8.jpg" alt=""></figure>
+      <figure><img src="assets/instagram/post-9.jpg" alt=""></figure>
+      <figure><img src="assets/instagram/post-10.jpg" alt=""></figure>
+      <figure><img src="assets/instagram/post-11.jpg" alt=""></figure>
+      <figure><img src="assets/instagram/post-12.jpg" alt=""></figure>
+    </div>
+  </div>
+</section>
+
+<section id="stats">
+  <div class="container">
+    <div class="stats-bar">
+      <div class="stat-item reveal">
+        <div class="num" data-count="107">0</div>
+        <div class="label">Seguidores Instagram</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="num" data-count="12">0</div>
+        <div class="label">Publicaciones</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="num">NJ · Philly</div>
+        <div class="label">Zonas de servicio</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="parallax-band">
+  <div class="glow" id="glow"></div>
+  <h2>"Tu <span class="accent">próximo inmueble</span> empieza con una conversación sin compromiso."</h2>
+</div>
+
+<section id="contact">
+  <div class="container">
+    <span class="eyebrow reveal">Contacto</span>
+    <h2 class="section-title reveal" style="margin-left:auto;margin-right:auto;">Hablemos de tu próximo paso</h2>
+    <p class="section-lead reveal" style="margin-left:auto;margin-right:auto;">Escríbeme por WhatsApp para una consulta sin compromiso sobre compra, venta o búsqueda de inmuebles.</p>
+    <div class="contact-actions reveal">
+      <a class="contact-btn primary" href="https://wa.me/18562781467" target="_blank" rel="noopener">WhatsApp: (856) 278-1467</a>
+      <a class="contact-btn secondary" href="https://www.instagram.com/carlos.castaneda.realtor/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-links">
+    <a href="https://www.instagram.com/carlos.castaneda.realtor/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://wa.me/18562781467" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+  <div>© 2026 Carlos Castaneda · Realtor en New Jersey &amp; Philadelphia</div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal, .stagger').forEach(el => io.observe(el));
+
+  const staggerEls = document.querySelectorAll('.stagger');
+  staggerEls.forEach(group => {
+    [...group.children].forEach((child, i) => {
+      child.style.transitionDelay = (i * 90) + 'ms';
+    });
+  });
+
+  const counters = document.querySelectorAll('[data-count]');
+  const counterIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseInt(el.dataset.count, 10);
+      let current = 0;
+      const step = Math.max(1, Math.ceil(target / 60));
+      const tick = () => {
+        current += step;
+        if (current >= target) { el.textContent = target; return; }
+        el.textContent = current;
+        requestAnimationFrame(tick);
+      };
+      tick();
+      counterIO.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => counterIO.observe(c));
+
+  const glow = document.getElementById('glow');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    glow.style.transform = `translate(-50%, calc(-50% + ${y * 0.08}px))`;
+  });
+</script>
